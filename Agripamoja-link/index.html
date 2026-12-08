@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriPamoja — Soko la Kidijitali la Wakulima na Wafanyabiashara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-bottom: 80px;
+    }
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-move {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- LIVE MARKET PRICE TICKER -->
+  <div class="bg-emerald-950 text-emerald-50 text-xs py-2 border-b border-emerald-800">
+    <div class="max-w-6xl mx-auto px-4 flex items-center gap-3">
+      <span class="bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">Bei Elekezi Leo</span>
+      <div class="ticker-wrap w-full">
+        <div class="ticker-move space-x-8 font-medium">
+          <span>🌽 Mahindi (Kibaigwa): <strong class="text-amber-300">TZS 82,000/gunia</strong></span>
+          <span>🌾 Mchele Super (Mbeya): <strong class="text-amber-300">TZS 2,450/kg</strong></span>
+          <span>🍅 Nyanya (Kariakoo): <strong class="text-amber-300">TZS 45,000/tenga</strong></span>
+          <span>🥑 Parachichi Hass (Njombe): <strong class="text-amber-300">TZS 1,800/kg</strong></span>
+          <span>🧅 Vitunguu (Singida): <strong class="text-amber-300">TZS 110,000/gunia</strong></span>
+          <span>🫘 Maharage Njano (Arusha): <strong class="text-amber-300">TZS 2,600/kg</strong></span>
+          <span>🌽 Mahindi (Kibaigwa): <strong class="text-amber-300">TZS 82,000/gunia</strong></span>
+          <span>🌾 Mchele Super (Mbeya): <strong class="text-amber-300">TZS 2,450/kg</strong></span>
+          <span>🍅 Nyanya (Kariakoo): <strong class="text-amber-300">TZS 45,000/tenga</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER / NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('market')">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20">
+          <i data-lucide="sprout" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Agri<span class="text-emerald-600">Pamoja</span></h1>
+          <p class="text-[11px] text-slate-500 font-medium">Wakulima & Wafanyabiashara</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchTab('market')" id="nav-d-market" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm">Soko la Mazao</button>
+        <button onclick="switchTab('pricelist')" id="nav-d-pricelist" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Orodha na Bei</button>
+        <button onclick="switchTab('dashboard')" id="nav-d-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">Dashibodi Yangu</button>
+      </nav>
+
+      <!-- User Action / Auth Button -->
+      <div class="flex items-center gap-2" id="header-auth-area">
+        <button onclick="openAuthModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>Ingia / Jisajili</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+
+    <!-- HERO BANNER (Shown on Market Tab) -->
+    <section id="hero-banner" class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 rounded-2xl p-6 md:p-8 text-white mb-6 shadow-lg relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold text-emerald-100 mb-3">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i> Biashara ya Moja kwa Moja Bila Madalali
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Uza Mazao Yako au Pata Mzigo wa Jumla Kwa Haraka.</h2>
+        <p class="text-emerald-100 text-sm md:text-base mb-5">Ungana na wakulima waliothibitishwa na wafanyabiashara kutoka mikoa yote Tanzania. Weka tangazo, tuma ofa, au piga simu moja kwa moja.</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openPostModal('product')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Tangaza Zao / Bidhaa
+          </button>
+          <button onclick="switchTab('pricelist')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition flex items-center gap-2 border border-white/20">
+            <i data-lucide="list-ordered" class="w-4 h-4"></i> Tazama Orodha na Bei Zote
+          </button>
+        </div>
+      </div>
+      <i data-lucide="wheat" class="w-48 h-48 text-white/10 absolute -right-6 -bottom-8 rotate-12 pointer-events-none"></i>
+    </section>
+
+    <!-- TAB 1: MARKETPLACE (SOKO LA MAZAO) -->
+    <section id="tab-market" class="space-y-5">
+      <!-- Search & Filter Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          <input type="text" id="search-input" oninput="renderMarketplace()" placeholder="Tafuta zao (mf. Mahindi, Mpunga, Parachichi, Nyanya)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <select id="filter-region" onchange="renderMarketplace()" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="">Mikoa Yote</option>
+          <option value="Dar es Salaam">Dar es Salaam</option>
+          <option value="Mbeya">Mbeya</option>
+          <option value="Iringa">Iringa</option>
+          <option value="Njombe">Njombe</option>
+          <option value="Morogoro">Morogoro</option>
+          <option value="Dodoma">Dodoma</option>
+          <option value="Arusha">Arusha</option>
+          <option value="Kilimanjaro">Kilimanjaro</option>
+          <option value="Mwanza">Mwanza</option>
+          <option value="Shinyanga">Shinyanga</option>
+          <option value="Singida">Singida</option>
+          <option value="Ruvuma">Ruvuma</option>
+        </select>
+        <select id="filter-category" onchange="renderMarketplace()" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="">Vitengo Vyote</option>
+          <option value="Nafaka">Nafaka (Mahindi, Mpunga, n.k)</option>
+          <option value="Mbogamboga & Matunda">Mbogamboga & Matunda</option>
+          <option value="Mikunde & Mbegu za Mafuta">Mikunde & Mafuta</option>
+          <option value="Mazao ya Biashara">Mazao ya Biashara</option>
+          <option value="Pembejeo & Mifugo">Pembejeo & Mifugo</option>
+        </select>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <span>Mazao Yaliyopo Sokoni</span>
+          <span id="market-count" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+        </h3>
+        <span id="db-status" class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Inaunganisha na Firebase...
+        </span>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards injected via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: ORODHA NA BEI (ALL ITEMS & PRICES LIST) -->
+    <section id="tab-pricelist" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="tags" class="w-5 h-5 text-emerald-600"></i> Orodha Kamili ya Vitu Vyote na Bei Zake
+          </h3>
+          <p class="text-sm text-slate-500">Angalia bei za mazao na bidhaa zote zilizopo kwenye mfumo kwa muhtasari mmoja rahisi.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input type="text" id="price-search" oninput="renderPriceList()" placeholder="Chuja jina au mkoa..." class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button onclick="openPostModal('product')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i> Ongeza Bei / Zao
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Table / List Container -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">#</th>
+                <th class="py-3.5 px-4">Zao / Bidhaa</th>
+                <th class="py-3.5 px-4">Kitengo</th>
+                <th class="py-3.5 px-4">Kiasi</th>
+                <th class="py-3.5 px-4">Bei Elekezi</th>
+                <th class="py-3.5 px-4">Mkoa / Eneo</th>
+                <th class="py-3.5 px-4">Mhusika</th>
+                <th class="py-3.5 px-4 text-right">Hatua</th>
+              </tr>
+            </thead>
+            <tbody id="pricelist-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Rows injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: USER DASHBOARD (WASIFU & OFA ZANGU) -->
+    <section id="tab-dashboard" class="hidden space-y-6">
+      <div id="dashboard-guest" class="bg-white border border-slate-200 rounded-2xl p-8 text-center max-w-md mx-auto">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="user-check" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Ingia Kwenye Akaunti Yako</h3>
+        <p class="text-sm text-slate-500 mb-5">Jisajili kama Mkulima au Mfanyabiashara ili kusimamia matangazo yako na kuona ofa ulizotumiwa.</p>
+        <button onclick="openAuthModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">Ingia au Jisajili Sasa</button>
+      </div>
+
+      <div id="dashboard-content" class="hidden space-y-6">
+        <!-- Profile Header Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div id="dash-avatar" class="w-16 h-16 rounded-2xl bg-emerald-700 text-white font-extrabold text-2xl flex items-center justify-center">M</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="dash-name" class="text-xl font-extrabold text-slate-900">Jina la Mtumiaji</h3>
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> <span id="dash-role">Mkulima</span>
+                </span>
+              </div>
+              <p id="dash-meta" class="text-sm text-slate-500 mt-0.5">Mkoa • Namba ya Simu</p>
+              <p id="dash-specialty" class="text-xs font-semibold text-emerald-700 mt-1">Kitengo: Mazao ya Chakula</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openPostModal('product')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">+ Tangaza Bidhaa</button>
+            <button onclick="logoutUser()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-4 py-2.5 rounded-xl">Toka</button>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <p class="text-xs text-slate-500 font-medium">Matangazo Yangu</p>
+            <p id="stat-posts" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <p class="text-xs text-slate-500 font-medium">Ofa Zilizopokelewa</p>
+            <p id="stat-offers-in" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <p class="text-xs text-slate-500 font-medium">Ofa Nilizotuma</p>
+            <p id="stat-offers-out" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <p class="text-xs text-slate-500 font-medium">Hadhi ya Akaunti</p>
+            <p class="text-sm font-extrabold text-emerald-700 mt-2 flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4"></i> Imethibitishwa</p>
+          </div>
+        </div>
+
+        <!-- Incoming Offers Section -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <h4 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i data-lucide="handshake" class="w-5 h-5 text-emerald-600"></i> Mapatano & Ofa za Bei (Zilizotumwa Kwako)
+          </h4>
+          <div id="incoming-offers-list" class="space-y-3">
+            <p class="text-sm text-slate-500">Bado hujapokea ofa yoyote ya bei.</p>
+          </div>
+        </div>
+
+        <!-- My Listings -->
+        <div>
+          <h4 class="font-bold text-slate-900 mb-3">Matangazo Yangu Yote</h4>
+          <div id="my-listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around py-2 px-1">
+    <button onclick="switchTab('market')" id="nav-m-market" class="flex flex-col items-center text-emerald-700 font-bold text-[11px] gap-1">
+      <i data-lucide="store" class="w-5 h-5"></i>
+      <span>Soko</span>
+    </button>
+    <button onclick="switchTab('pricelist')" id="nav-m-pricelist" class="flex flex-col items-center text-slate-500 font-medium text-[11px] gap-1">
+      <i data-lucide="tags" class="w-5 h-5"></i>
+      <span>Orodha & Bei</span>
+    </button>
+    <button onclick="openPostModal('product')" class="flex flex-col items-center text-amber-600 font-bold text-[11px] gap-1">
+      <i data-lucide="plus-circle" class="w-5 h-5"></i>
+      <span>Tangaza</span>
+    </button>
+    <button onclick="switchTab('dashboard')" id="nav-m-dashboard" class="flex flex-col items-center text-slate-500 font-medium text-[11px] gap-1">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span>Wasifu</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: AUTH (USAJILI & KUINGIA) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('auth-modal')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      
+      <div class="flex gap-2 bg-slate-100 p-1 rounded-xl mb-5">
+        <button onclick="toggleAuthMode('login')" id="btn-mode-login" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white text-emerald-700 shadow-sm">Ingia</button>
+        <button onclick="toggleAuthMode('register')" id="btn-mode-register" class="flex-1 py-2 text-sm font-bold rounded-lg text-slate-600">Jisajili Mpya</button>
+      </div>
+
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Namba ya Simu / WhatsApp</label>
+          <input type="tel" id="login-phone" required placeholder="Mf. 0712345678" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nenosiri (Password)</label>
+          <input type="password" id="login-pass" required placeholder="Weka nenosiri lako" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow">Ingia Kwenye Mfumo</button>
+      </form>
+
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kitengo Chako (Wewe ni nani?)</label>
+          <select id="reg-role" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold bg-emerald-50/50">
+            <option value="Mkulima">🌱 Mkulima (Nauza Mazao Yangu)</option>
+            <option value="Mfanyabiashara">🏪 Mfanyabiashara / Mnunuzi wa Jumla</option>
+            <option value="Msambazaji Pembejeo">🚜 Muuzaji Pembejeo / Mifugo</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jina Kamili au Jina la Biashara</label>
+          <input type="text" id="reg-name" required placeholder="Mf. Juma Mkulima / Kariakoo Traders" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Namba ya WhatsApp</label>
+            <input type="tel" id="reg-phone" required placeholder="07XXXXXXXX" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mkoa Uliopo</label>
+            <select id="reg-region" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+              <option value="Dar es Salaam">Dar es Salaam</option>
+              <option value="Mbeya">Mbeya</option>
+              <option value="Iringa">Iringa</option>
+              <option value="Njombe">Njombe</option>
+              <option value="Morogoro">Morogoro</option>
+              <option value="Dodoma">Dodoma</option>
+              <option value="Arusha">Arusha</option>
+              <option value="Mwanza">Mwanza</option>
+              <option value="Shinyanga">Shinyanga</option>
+              <option value="Singida">Singida</option>
+              <option value="Ruvuma">Ruvuma</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Wilaya / Kijiji / Soko Unalofanyia Kazi</label>
+          <input type="text" id="reg-location" required placeholder="Mf. Kibaigwa, Dodoma au Mbozi, Songwe" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mazao / Bidhaa Unazojihusisha Nazo</label>
+          <input type="text" id="reg-specialty" required placeholder="Mf. Mahindi, Mpunga, Maharage" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tengeneza Nenosiri</label>
+          <input type="password" id="reg-pass" required placeholder="Nenosiri lako" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow">Kamilisha Usajili</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: POST PRODUCT -->
+  <div id="post-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('post-modal')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">Tangaza Zao au Bidhaa</h3>
+      <p class="text-xs text-slate-500 mb-4">Jaza taarifa sahihi na bei ili zionekane sokoni na kwenye orodha ya bei.</p>
+
+      <form onsubmit="handleCreatePost(event)" class="space-y-3.5">
+        <input type="hidden" id="post-type" value="product">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jina la Zao / Bidhaa</label>
+          <input type="text" id="post-title" required placeholder="Mf. Mahindi Meupe Safi / Parachichi Hass" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kitengo</label>
+            <select id="post-category" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+              <option value="Nafaka">Nafaka</option>
+              <option value="Mbogamboga & Matunda">Mbogamboga & Matunda</option>
+              <option value="Mikunde & Mbegu za Mafuta">Mikunde & Mafuta</option>
+              <option value="Mazao ya Biashara">Mazao ya Biashara</option>
+              <option value="Pembejeo & Mifugo">Pembejeo & Mifugo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kipimo (Unit)</label>
+            <select id="post-unit" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+              <option value="Gunia (100kg)">Gunia (100kg)</option>
+              <option value="Kilo (Kg)">Kilo (Kg)</option>
+              <option value="Tani">Tani</option>
+              <option value="Tenga / Kreti">Tenga / Kreti</option>
+              <option value="Debe / Sadolini">Debe / Sadolini</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kiasi Kilichopo</label>
+            <input type="number" id="post-qty" required min="1" placeholder="Mf. 50" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bei kwa Kipimo Kimoja (TZS)</label>
+            <input type="number" id="post-price" required min="100" placeholder="Mf. 85000" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Utaratibu wa Usafiri</label>
+          <select id="post-logistics" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+            <option value="Bei ya Shambani (Mnunuzi anafuata)">Bei ya Shambani / Ghala (Mnunuzi anafuata)</option>
+            <option value="Inajumuisha Usafiri hadi Barabara Kuu">Inajumuisha Usafiri hadi Barabara Kuu</option>
+            <option value="Tunatuma Mkoa Wowote (Gharama ya Mnunuzi)">Tunatuma Mkoa Wowote (Gharama ya Mnunuzi)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Link ya Picha (Hiari)</label>
+          <input type="url" id="post-image" placeholder="https://..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Maelezo ya Ziada</label>
+          <textarea id="post-desc" rows="2" required placeholder="Mf. Mahindi yamekauka vizuri, hayana wadudu..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow">Chapisha Sasa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MAKE AN OFFER & CALCULATOR -->
+  <div id="offer-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal('offer-modal')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Kikokotoo & Mapatano</span>
+      <h3 id="offer-item-title" class="text-lg font-extrabold text-slate-900 mt-2">Jina la Zao</h3>
+      <p id="offer-seller-info" class="text-xs text-slate-500 mb-4">Muuzaji • Bei Elekezi</p>
+
+      <form onsubmit="submitOffer(event)" class="space-y-3.5">
+        <input type="hidden" id="offer-post-id">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kiasi Unachotaka</label>
+            <input type="number" id="offer-qty" oninput="recalcOffer()" min="1" value="10" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ofa Yako kwa Kipimo (TZS)</label>
+            <input type="number" id="offer-price" oninput="recalcOffer()" min="100" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold">
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
+          <span class="text-xs font-semibold text-slate-600">Jumla ya Ofa Yako:</span>
+          <span id="offer-total" class="text-lg font-extrabold text-emerald-700">TZS 0</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ujumbe kwa Muuzaji</label>
+          <input type="text" id="offer-note" placeholder="Mf. Nakuja na gari langu kesho asubuhi..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow">Tuma Ofa Kwenye Mfumo</button>
+          <a id="offer-wa-link" href="#" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Tuma WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 right-4 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl transform translate-x-full transition-transform duration-300">
+    Taarifa imehifadhiwa!
+  </div>
+
+  <!-- FIREBASE & APP LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+      getFirestore, collection, addDoc, getDocs, onSnapshot, 
+      query, where, doc, updateDoc, deleteDoc 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB82IwKmn5o0QoNjBoubdfEjQ_nJdMUujU",
+      authDomain: "agripamoja.firebaseapp.com",
+      projectId: "agripamoja",
+      storageBucket: "agripamoja.firebasestorage.app",
+      messagingSenderId: "999650888523",
+      appId: "1:999650888523:web:f18e7737fe5f2bee0876ce"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const samplePosts = [
+      {
+        id: "demo-1",
+        type: "product",
+        title: "Mahindi Meupe Yaliyokauka Vizuri",
+        category: "Nafaka",
+        unit: "Gunia (100kg)",
+        qty: 120,
+        price: 82000,
+        logistics: "Bei ya Shambani (Mnunuzi anafuata)",
+        desc: "Mahindi safi ya msimu huu, hayana unyevu wala wadudu. Tunapakia kwenye gari lako shambani.",
+        image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80",
+        sellerName: "Mkulima Mwinyi Hamisi",
+        sellerRole: "Mkulima",
+        sellerPhone: "0712000111",
+        region: "Dodoma",
+        location: "Kibaigwa, Kongwa"
+      },
+      {
+        id: "demo-2",
+        type: "product",
+        title: "Parachichi (Hass) Daraja la Kwanza",
+        category: "Mbogamboga & Matunda",
+        unit: "Kilo (Kg)",
+        qty: 3500,
+        price: 1850,
+        logistics: "Inajumuisha Usafiri hadi Barabara Kuu",
+        desc: "Parachichi bora kwa ajili ya soko la ndani na kusafirisha nje (Export quality).",
+        image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80",
+        sellerName: "Neema Agro Farm",
+        sellerRole: "Mkulima",
+        sellerPhone: "0754000222",
+        region: "Njombe",
+        location: "Makambako, Njombe"
+      },
+      {
+        id: "demo-3",
+        type: "product",
+        title: "Mchele Super Kyela (Umechambuliwa)",
+        category: "Nafaka",
+        unit: "Kilo (Kg)",
+        qty: 2000,
+        price: 2450,
+        logistics: "Tunatuma Mkoa Wowote (Gharama ya Mnunuzi)",
+        desc: "Mchele wenye harufu nzuri kutoka Kyela, hauna mawe wala chenga.",
+        image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+        sellerName: "Mbeya Rice Millers",
+        sellerRole: "Mfanyabiashara",
+        sellerPhone: "0765000333",
+        region: "Mbeya",
+        location: "Kyela, Mbeya"
+      },
+      {
+        id: "demo-4",
+        type: "product",
+        title: "Vitunguu Maji Vyekundu (Magunia)",
+        category: "Mbogamboga & Matunda",
+        unit: "Gunia (100kg)",
+        qty: 80,
+        price: 105000,
+        logistics: "Bei ya Shambani (Mnunuzi anafuata)",
+        desc: "Vitunguu vikubwa na vikavu vizuri kwa ajili ya biashara ya jumla na rejareja.",
+        image: "https://images.unsplash.com/photo-1618512498012-54b216681e80?auto=format&fit=crop&w=800&q=80",
+        sellerName: "Singida Onion Hub",
+        sellerRole: "Mkulima",
+        sellerPhone: "0713000444",
+        region: "Singida",
+        location: "Mkalama, Singida"
+      }
+    ];
+
+    let allPosts = [...samplePosts];
+    let allOffers = [];
+    let currentUser = JSON.parse(localStorage.getItem("agripamoja_user") || "null");
+    let activeOfferPost = null;
+
+    const categoryFallbacks = {
+      "Nafaka": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80",
+      "Mbogamboga & Matunda": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+      "Mikunde & Mbegu za Mafuta": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=800&q=80",
+      "Mazao ya Biashara": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+      "Pembejeo & Mifugo": "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80"
+    };
+
+    onSnapshot(collection(db, "posts"), (snapshot) => {
+      const livePosts = [];
+      snapshot.forEach((docSnap) => {
+        livePosts.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      allPosts = [...livePosts.reverse(), ...samplePosts];
+      document.getElementById("db-status").innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Imeunganishwa Live (Firebase)`;
+      renderMarketplace();
+      renderPriceList();
+      renderDashboard();
+    }, () => {
+      document.getElementById("db-status").innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Hali ya Majaribio (Offline/Demo)`;
+      renderMarketplace();
+      renderPriceList();
+    });
+
+    onSnapshot(collection(db, "offers"), (snapshot) => {
+      allOffers = [];
+      snapshot.forEach((docSnap) => {
+        allOffers.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      renderDashboard();
+    });
+
+    const fmtTZS = (num) => "TZS " + Number(num || 0).toLocaleString("en-US");
+
+    const cleanPhone = (phone) => {
+      let p = String(phone).replace(/\D/g, "");
+      if (p.startsWith("0")) p = "255" + p.slice(1);
+      return p;
+    };
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("translate-x-full");
+      setTimeout(() => t.classList.add("translate-x-full"), 3200);
+    };
+
+    window.switchTab = (tab) => {
+      ["market", "pricelist", "dashboard"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        const dBtn = document.getElementById(`nav-d-${t}`);
+        const mBtn = document.getElementById(`nav-m-${t}`);
+        if (dBtn) {
+          dBtn.className = t === tab 
+            ? "nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-emerald-700 shadow-sm"
+            : "nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900";
+        }
+        if (mBtn) {
+          mBtn.className = t === tab
+            ? "flex flex-col items-center text-emerald-700 font-bold text-[11px] gap-1"
+            : "flex flex-col items-center text-slate-500 font-medium text-[11px] gap-1";
+        }
+      });
+      document.getElementById("hero-banner").classList.toggle("hidden", tab !== "market");
+      if (tab === "pricelist") renderPriceList();
+      if (tab === "dashboard") renderDashboard();
+      lucide.createIcons();
+    };
+
+    window.openAuthModal = () => {
+      document.getElementById("auth-modal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.openPostModal = (type = "product") => {
+      if (!currentUser) {
+        showToast("Tafadhali ingia au jisajili kwanza ili kuchapisha!");
+        openAuthModal();
+        return;
+      }
+      document.getElementById("post-type").value = type;
+      document.getElementById("post-modal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    window.toggleAuthMode = (mode) => {
+      const isLogin = mode === "login";
+      document.getElementById("form-login").classList.toggle("hidden", !isLogin);
+      document.getElementById("form-register").classList.toggle("hidden", isLogin);
+      document.getElementById("btn-mode-login").className = isLogin ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white text-emerald-700 shadow-sm" : "flex-1 py-2 text-sm font-bold rounded-lg text-slate-600";
+      document.getElementById("btn-mode-register").className = !isLogin ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white text-emerald-700 shadow-sm" : "flex-1 py-2 text-sm font-bold rounded-lg text-slate-600";
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const userData = {
+        role: document.getElementById("reg-role").value,
+        name: document.getElementById("reg-name").value.trim(),
+        phone: document.getElementById("reg-phone").value.trim(),
+        region: document.getElementById("reg-region").value,
+        location: document.getElementById("reg-location").value.trim(),
+        specialty: document.getElementById("reg-specialty").value.trim(),
+        pass: document.getElementById("reg-pass").value,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const docRef = await addDoc(collection(db, "users"), userData);
+        currentUser = { id: docRef.id, ...userData };
+        localStorage.setItem("agripamoja_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeModal("auth-modal");
+        showToast(`Karibu AgriPamoja, ${currentUser.name}!`);
+      } catch (err) {
+        currentUser = { id: "local-" + Date.now(), ...userData };
+        localStorage.setItem("agripamoja_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeModal("auth-modal");
+        showToast("Akaunti imetengenezwa!");
+      }
+    };
+
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("login-phone").value.trim();
+      const pass = document.getElementById("login-pass").value;
+
+      try {
+        const q = query(collection(db, "users"), where("phone", "==", phone), where("pass", "==", pass));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          const docSnap = snap.docs[0];
+          currentUser = { id: docSnap.id, ...docSnap.data() };
+          localStorage.setItem("agripamoja_user", JSON.stringify(currentUser));
+          updateAuthUI();
+          closeModal("auth-modal");
+          showToast(`Karibu tena, ${currentUser.name}!`);
+        } else {
+          showToast("Namba ya simu au nenosiri si sahihi. Jisajili kama ni mpya.");
+        }
+      } catch (err) {
+        showToast("Hitilafu ya mtandao. Jaribu tena.");
+      }
+    };
+
+    window.logoutUser = () => {
+      currentUser = null;
+      localStorage.removeItem("agripamoja_user");
+      updateAuthUI();
+      renderDashboard();
+      showToast("Umetoka kwenye akaunti yako.");
+    };
+
+    function updateAuthUI() {
+      const area = document.getElementById("header-auth-area");
+      if (currentUser) {
+        area.innerHTML = `
+          <button onclick="switchTab('dashboard')" class="flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            <span class="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center">${currentUser.name.charAt(0).toUpperCase()}</span>
+            <span class="hidden sm:inline">${currentUser.name.split(" ")[0]}</span>
+          </button>
+        `;
+      } else {
+        area.innerHTML = `
+          <button onclick="openAuthModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Ingia / Jisajili</span>
+          </button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    window.handleCreatePost = async (e) => {
+      e.preventDefault();
+      const type = document.getElementById("post-type").value;
+      const category = document.getElementById("post-category").value;
+      const customImg = document.getElementById("post-image").value.trim();
+
+      const newPost = {
+        type,
+        title: document.getElementById("post-title").value.trim(),
+        category,
+        unit: document.getElementById("post-unit").value,
+        qty: Number(document.getElementById("post-qty").value),
+        price: Number(document.getElementById("post-price").value),
+        logistics: document.getElementById("post-logistics").value,
+        image: customImg || categoryFallbacks[category] || categoryFallbacks["Nafaka"],
+        desc: document.getElementById("post-desc").value.trim(),
+        sellerId: currentUser.id,
+        sellerName: currentUser.name,
+        sellerRole: currentUser.role,
+        sellerPhone: currentUser.phone,
+        region: currentUser.region,
+        location: currentUser.location,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await addDoc(collection(db, "posts"), newPost);
+        closeModal("post-modal");
+        e.target.reset();
+        showToast("Tangazo na bei vimechapishwa!");
+        switchTab("pricelist");
+      } catch (err) {
+        showToast("Imeshindwa kuhifadhi. Hakikisha Firestore iko Test Mode.");
+      }
+    };
+
+    window.renderMarketplace = () => {
+      const search = document.getElementById("search-input").value.toLowerCase();
+      const region = document.getElementById("filter-region").value;
+      const category = document.getElementById("filter-category").value;
+
+      const products = allPosts.filter((p) => {
+        if (region && p.region !== region) return false;
+        if (category && p.category !== category) return false;
+        if (search && !p.title.toLowerCase().includes(search) && !p.location.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById("market-count").textContent = products.length;
+      const grid = document.getElementById("market-grid");
+
+      if (products.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">Hakuna mazao yaliyopatikana kwa kichujio hicho. Jaribu kubadilisha mkoa au utafutaji.</div>`;
+        return;
+      }
+
+      grid.innerHTML = products.map((item) => {
+        const waMsg = encodeURIComponent(`Habari ${item.sellerName}, nimeona tangazo lako la "${item.title}" (${fmtTZS(item.price)}/${item.unit}) kwenye AgriPamoja. Je, mzigo bado upo?`);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">${item.category}</span>
+              <span class="absolute bottom-3 right-3 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-lg shadow">
+                ${fmtTZS(item.price)} <span class="font-normal text-[10px]">/ ${item.unit}</span>
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 font-medium mb-1">
+                <span class="flex items-center gap-1 text-emerald-700 font-bold"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${item.location}, ${item.region}</span>
+                <span>Kiasi: <strong>${item.qty}</strong></span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5 line-clamp-1">${item.title}</h4>
+              <p class="text-xs text-slate-600 line-clamp-2 mb-3">${item.desc}</p>
+              
+              <div class="mt-auto pt-3 border-t border-slate-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center">${item.sellerName.charAt(0)}</div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800 flex items-center gap-1">${item.sellerName} <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i></p>
+                      <p class="text-[10px] text-slate-500">${item.sellerRole}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="openOfferModal('${item.id}')" class="col-span-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2 rounded-xl text-[11px] transition">Tuma Ofa</button>
+                  <a href="https://wa.me/${cleanPhone(item.sellerPhone)}?text=${waMsg}" target="_blank" class="col-span-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1 transition">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+                  </a>
+                  <a href="tel:${item.sellerPhone}" class="col-span-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1 transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> Piga
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      lucide.createIcons();
+    };
+
+    // Render Complete List of All Items & Prices
+    window.renderPriceList = () => {
+      const q = (document.getElementById("price-search")?.value || "").toLowerCase();
+      const tbody = document.getElementById("pricelist-tbody");
+
+      const filtered = allPosts.filter((p) => {
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.region.toLowerCase().includes(q) ||
+          p.sellerName.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-slate-500 text-sm">Hakuna bidhaa au bei iliyopatikana.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const waMsg = encodeURIComponent(`Habari ${item.sellerName}, naulizia "${item.title}" yenye bei ya ${fmtTZS(item.price)}/${item.unit} kwenye AgriPamoja.`);
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4 text-xs font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${item.title}</td>
+            <td class="py-3.5 px-4"><span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-lg">${item.category}</span></td>
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${item.qty} ${item.unit}</td>
+            <td class="py-3.5 px-4">
+              <span class="font-extrabold text-emerald-700 text-sm">${fmtTZS(item.price)}</span>
+              <span class="block text-[11px] text-slate-500">/ ${item.unit}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-700">
+              <span class="font-semibold">${item.region}</span>
+              <span class="block text-[11px] text-slate-500">${item.location}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <p class="font-bold text-slate-800">${item.sellerName}</p>
+              <p class="text-[11px] text-slate-500">${item.sellerRole}</p>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="openOfferModal('${item.id}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-2.5 py-1.5 rounded-lg text-xs">Ofa</button>
+                <a href="https://wa.me/${cleanPhone(item.sellerPhone)}?text=${waMsg}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg text-xs">WhatsApp</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      lucide.createIcons();
+    };
+
+    window.openOfferModal = (postId) => {
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post) return;
+      activeOfferPost = post;
+      document.getElementById("offer-post-id").value = post.id;
+      document.getElementById("offer-item-title").textContent = post.title;
+      document.getElementById("offer-seller-info").textContent = `Muuzaji: ${post.sellerName} • Bei yake: ${fmtTZS(post.price)}/${post.unit}`;
+      document.getElementById("offer-qty").value = Math.min(10, post.qty);
+      document.getElementById("offer-price").value = post.price;
+      recalcOffer();
+      document.getElementById("offer-modal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.recalcOffer = () => {
+      if (!activeOfferPost) return;
+      const qty = Number(document.getElementById("offer-qty").value || 0);
+      const price = Number(document.getElementById("offer-price").value || 0);
+      const total = qty * price;
+      document.getElementById("offer-total").textContent = fmtTZS(total);
+
+      const waMsg = encodeURIComponent(
+        `Habari ${activeOfferPost.sellerName}, natuma ofa kupitia AgriPamoja:\n` +
+        `• Bidhaa: ${activeOfferPost.title}\n` +
+        `• Kiasi: ${qty} ${activeOfferPost.unit}\n` +
+        `• Ofa Yangu: ${fmtTZS(price)} kwa kipimo (Jumla: ${fmtTZS(total)})`
+      );
+      document.getElementById("offer-wa-link").href = `https://wa.me/${cleanPhone(activeOfferPost.sellerPhone)}?text=${waMsg}`;
+    };
+
+    window.submitOffer = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast("Ingia kwenye akaunti yako kwanza ili kutuma ofa!");
+        closeModal("offer-modal");
+        openAuthModal();
+        return;
+      }
+      const offerData = {
+        postId: activeOfferPost.id,
+        postTitle: activeOfferPost.title,
+        sellerPhone: activeOfferPost.sellerPhone,
+        buyerName: currentUser.name,
+        buyerPhone: currentUser.phone,
+        qty: Number(document.getElementById("offer-qty").value),
+        unit: activeOfferPost.unit,
+        offeredPrice: Number(document.getElementById("offer-price").value),
+        note: document.getElementById("offer-note").value.trim(),
+        status: "Inasubiri",
+        createdAt: new Date().toISOString()
+      };
+      try {
+        await addDoc(collection(db, "offers"), offerData);
+        closeModal("offer-modal");
+        showToast("Ofa yako imetumwa kwa muuzaji!");
+      } catch (err) {
+        showToast("Imeshindwa kutuma ofa. Jaribu WhatsApp.");
+      }
+    };
+
+    window.updateOfferStatus = async (offerId, status) => {
+      try {
+        await updateDoc(doc(db, "offers", offerId), { status });
+        showToast(`Ofa imesasishwa: ${status}`);
+      } catch (err) {
+        showToast("Imeshindwa kusasisha ofa.");
+      }
+    };
+
+    window.renderDashboard = () => {
+      const guestBox = document.getElementById("dashboard-guest");
+      const contentBox = document.getElementById("dashboard-content");
+      if (!currentUser) {
+        guestBox.classList.remove("hidden");
+        contentBox.classList.add("hidden");
+        return;
+      }
+      guestBox.classList.add("hidden");
+      contentBox.classList.remove("hidden");
+
+      document.getElementById("dash-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById("dash-name").textContent = currentUser.name;
+      document.getElementById("dash-role").textContent = currentUser.role;
+      document.getElementById("dash-meta").textContent = `${currentUser.location}, ${currentUser.region} • ${currentUser.phone}`;
+      document.getElementById("dash-specialty").textContent = `Kitengo: ${currentUser.specialty}`;
+
+      const myPosts = allPosts.filter((p) => p.sellerPhone === currentUser.phone && !p.id.startsWith("demo"));
+      const incomingOffers = allOffers.filter((o) => o.sellerPhone === currentUser.phone);
+      const outgoingOffers = allOffers.filter((o) => o.buyerPhone === currentUser.phone);
+
+      document.getElementById("stat-posts").textContent = myPosts.length;
+      document.getElementById("stat-offers-in").textContent = incomingOffers.length;
+      document.getElementById("stat-offers-out").textContent = outgoingOffers.length;
+
+      const offersList = document.getElementById("incoming-offers-list");
+      if (incomingOffers.length === 0) {
+        offersList.innerHTML = `<p class="text-xs text-slate-500">Bado hujapokea ofa yoyote kutoka kwa wanunuzi.</p>`;
+      } else {
+        offersList.innerHTML = incomingOffers.map((o) => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">${o.buyerName} (${o.buyerPhone}) — <span class="text-emerald-700">${o.postTitle}</span></p>
+              <p class="text-xs text-slate-600 mt-0.5">Anataka: <strong>${o.qty} ${o.unit}</strong> kwa <strong>${fmtTZS(o.offeredPrice)}/${o.unit}</strong> (Jumla: ${fmtTZS(o.qty * o.offeredPrice)})</p>
+              ${o.note ? `<p class="text-[11px] text-slate-500 italic mt-0.5">"${o.note}"</p>` : ""}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${o.status === 'Imekubaliwa' ? 'bg-emerald-100 text-emerald-800' : o.status === 'Imekataliwa' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
+              ${o.status === "Inasubiri" ? `
+                <button onclick="updateOfferStatus('${o.id}', 'Imekubaliwa')" class="bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Kubali</button>
+                <button onclick="updateOfferStatus('${o.id}', 'Imekataliwa')" class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Kataa</button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const myGrid = document.getElementById("my-listings-grid");
+      if (myPosts.length === 0) {
+        myGrid.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Bado hujaweka tangazo lolote. Bonyeza "+ Tangaza Bidhaa" kuanza.</p>`;
+      } else {
+        myGrid.innerHTML = myPosts.map((p) => `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 flex justify-between items-start gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-emerald-700">Zao Sokoni</span>
+              <h5 class="font-bold text-sm text-slate-900">${p.title}</h5>
+              <p class="text-xs text-slate-500">${p.qty} ${p.unit} • ${fmtTZS(p.price)}</p>
+            </div>
+            <button onclick="deleteMyPost('${p.id}')" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg" title="Futa Tangazo">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join("");
+      }
+      lucide.createIcons();
+    };
+
+    window.deleteMyPost = async (id) => {
+      if (!confirm("Una uhakika unataka kufuta tangazo hili?")) return;
+      try {
+        await deleteDoc(doc(db, "posts", id));
+        showToast("Tangazo limefutwa.");
+      } catch (err) {
+        showToast("Imeshindwa kufuta.");
+      }
+    };
+
+    updateAuthUI();
+    renderMarketplace();
+    renderPriceList();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
